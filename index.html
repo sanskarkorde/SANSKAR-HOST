@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SANSKAR HOST</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b14;color:white;font-family:Arial,sans-serif;padding:20px}
+header{padding:20px 0;border-bottom:1px solid #263247}
+h1{color:#9b9cff;margin:0}
+.sub{color:#8995aa;font-size:13px}
+.card{background:#111a2b;border:1px solid #293650;padding:20px;border-radius:14px;margin-top:18px}
+h3{margin-top:0}
+.status{color:#ffbd55}
+button{background:#6578ff;color:white;border:0;padding:13px 18px;border-radius:9px;font-weight:bold;margin:5px 3px;cursor:pointer}
+.stop{background:#e34f62}
+.upload{background:#263650}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#19243a;padding:15px;border-radius:10px}
+.stat b{font-size:22px;color:#9baaff}
+#console{background:#050912;padding:15px;border-radius:9px;color:#65e6a1;min-height:100px;font-size:13px;overflow-wrap:anywhere}
+input{max-width:100%;margin:10px 0}
+</style>
+</head>
+<body>
+<header>
+<h1>SANSKAR HOST</h1>
+<p class="sub">PYTHON BOT HOSTING PLATFORM</p>
+</header>
+
+<div class="card">
+<h3>Dashboard</h3>
+<div class="grid">
+<div class="stat"><b id="bots">0</b><p>Total Bots</p></div>
+<div class="stat"><b id="state">OFFLINE</b><p>Server Status</p></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Deploy New Bot</h3>
+<p class="sub">Select your Python bot file</p>
+<input type="file" id="file" accept=".py">
+<p id="filename" class="sub">No file selected</p>
+<button class="upload" onclick="uploadBot()">Upload Bot</button>
+</div>
+
+<div class="card">
+<h3>Bot Controls</h3>
+<p class="status" id="status">● Bot Offline</p>
+<button onclick="startBot()">START</button>
+<button class="stop" onclick="stopBot()">STOP</button>
+</div>
+
+<div class="card">
+<h3>Console</h3>
+<div id="console">SANSKAR HOST Console Ready...</div>
+</div>
+
+<script>
+let uploaded=false;
+function log(msg){
+ let line=document.createElement('div');
+ line.textContent='> '+msg;
+ document.getElementById('console').appendChild(line);
+}
+document.getElementById('file').onchange=function(){
+ document.getElementById('filename').innerText=this.files[0]?.name || 'No file selected';
+};
+function uploadBot(){
+ let f=document.getElementById('file').files[0];
+ if(!f){alert('Select a file first!');return;}
+ uploaded=true;
+ document.getElementById('bots').innerText='1';
+ log('Selected: '+f.name);
+ log('Demo only: server not connected.');
+}
+function startBot(){
+ if(!uploaded){alert('Select a bot file first!');return;}
+ document.getElementById('state').innerText='DEMO';
+ document.getElementById('status').innerText='● Demo Started';
+ log('Demo started. No Python process is running.');
+}
+function stopBot(){
+ document.getElementById('state').innerText='OFFLINE';
+ document.getElementById('status').innerText='● Bot Offline';
+ log('Demo stopped.');
+}
+</script>
+</body>
+  </html>
+  
